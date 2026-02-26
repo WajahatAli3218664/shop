@@ -1,0 +1,201 @@
+{% liquid
+  assign collection_class = 'collection-header-modern'
+  if section.settings.full_width
+    assign collection_class = collection_class | append: ' collection-header-modern--full-width'
+  endif
+%}
+
+<section class="{{ collection_class }} section">
+  <div class="collection-header-modern__media">
+    {% if collection.featured_image %}
+      <img src="{{ collection.featured_image | image_url: width: 1920 }}"
+           alt="{{ collection.featured_image.alt | escape }}"
+           loading="lazy"
+           width="1920"
+           height="600"
+           class="collection-header-modern__image">
+    {% else %}
+      <div class="collection-header-modern__placeholder">
+        {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {% endif %}
+    
+    <div class="collection-header-modern__overlay"></div>
+  </div>
+  
+  <div class="collection-header-modern__content container">
+    <div class="collection-header-modern__text-wrapper">
+      <h1 class="collection-header-modern__title">{{ collection.title }}</h1>
+      
+      {% if collection.description != blank %}
+        <div class="collection-header-modern__description">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+      
+      {% if collection.products_count > 0 %}
+        <p class="collection-header-modern__count">
+          {{ collection.products_count }} 
+          {% if collection.products_count == 1 %}
+            product
+          {% else %}
+            products
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection-header-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  @media (min-width: 750px) {
+    .collection-header-modern {
+      min-height: 500px;
+    }
+  }
+  
+  .collection-header-modern__media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  
+  .collection-header-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .collection-header-modern__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-modern-secondary, #f8f9fa);
+  }
+  
+  .collection-header-modern__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+  }
+  
+  .collection-header-modern__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem 1rem;
+  }
+  
+  .collection-header-modern__text-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    color: white;
+  }
+  
+  .collection-header-modern__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  
+  .collection-header-modern__description {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+  
+  .collection-header-modern__count {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  /* Full width variant */
+  .collection-header-modern--full-width {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+  
+  /* Animation */
+  .collection-header-modern__text-wrapper > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .collection-header-modern__title {
+    animation-delay: 0.1s;
+  }
+  
+  .collection-header-modern__description {
+    animation-delay: 0.2s;
+  }
+  
+  .collection-header-modern__count {
+    animation-delay: 0.3s;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .collection-header-modern {
+      min-height: 350px;
+    }
+    
+    .collection-header-modern__content {
+      padding: 1.5rem 1rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern Collection Header",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Collection Header"
+    }
+  ]
+}
+{% endschema %}

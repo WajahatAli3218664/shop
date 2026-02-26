@@ -1,0 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "hero_banner": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<section class='custom-hero-banner'><div class='custom-hero-banner__content'><h1>Men's Latest Style, All In One Place</h1><p>Premium men's tees, shirts, jeans, shoes and accessories curated for modern living.</p><div class='custom-hero-banner__actions'><a href='/collections/all' class='button button-primary'>Shop Now</a><a href='/collections/men-new-arrivals' class='button button-secondary'>New Arrivals</a></div></div></section>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 80
+      }
+    },
+    "featured_products": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1400px; margin: 0 auto; padding: 0 24px 100px;'><h2 style='color: #fff; font-size: clamp(32px, 4vw, 48px); margin-bottom: 56px; text-align: center; font-weight: 500; letter-spacing: -0.02em;'>Featured Products</h2><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;'><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Premium Cotton Tee'></div><div style='padding: 28px;'><h3 style='color: #fff; font-size: 20px; margin-bottom: 8px; font-weight: 500;'>Premium Cotton Tee</h3><p style='color: #8a8d93; font-size: 15px; margin-bottom: 16px;'>Soft, breathable everyday essential</p><p style='color: #25d0a6; font-size: 22px; font-weight: 600;'>$29.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Casual Denim Shirt'></div><div style='padding: 28px;'><h3 style='color: #fff; font-size: 20px; margin-bottom: 8px; font-weight: 500;'>Casual Denim Shirt</h3><p style='color: #8a8d93; font-size: 15px; margin-bottom: 16px;'>Classic style, modern fit</p><p style='color: #25d0a6; font-size: 22px; font-weight: 600;'>$49.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Slim Fit Jeans'></div><div style='padding: 28px;'><h3 style='color: #fff; font-size: 20px; margin-bottom: 8px; font-weight: 500;'>Slim Fit Jeans</h3><p style='color: #8a8d93; font-size: 15px; margin-bottom: 16px;'>Perfect fit, premium denim</p><p style='color: #25d0a6; font-size: 22px; font-weight: 600;'>$79.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Classic Sneakers'></div><div style='padding: 28px;'><h3 style='color: #fff; font-size: 20px; margin-bottom: 8px; font-weight: 500;'>Classic Sneakers</h3><p style='color: #8a8d93; font-size: 15px; margin-bottom: 16px;'>Comfort meets style</p><p style='color: #25d0a6; font-size: 22px; font-weight: 600;'>$89.99</p></div></div></a></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "shop_categories": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1400px; margin: 0 auto; padding: 100px 24px;'><h2 style='color: #fff; font-size: clamp(32px, 4vw, 48px); margin-bottom: 56px; text-align: center; font-weight: 500; letter-spacing: -0.02em;'>Shop By Category</h2><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;'><a href='/collections/men-tshirts' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease; position: relative;'><div style='aspect-ratio: 4/3; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='T-Shirts'></div><div style='padding: 32px; text-align: center;'><h3 style='color: #fff; font-size: 24px; margin-bottom: 8px; font-weight: 500;'>T-Shirts</h3><p style='color: #8a8d93; font-size: 15px;'>Essential everyday wear</p></div></div></a><a href='/collections/men-shirts' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 4/3; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Shirts'></div><div style='padding: 32px; text-align: center;'><h3 style='color: #fff; font-size: 24px; margin-bottom: 8px; font-weight: 500;'>Shirts</h3><p style='color: #8a8d93; font-size: 15px;'>Classic & casual styles</p></div></div></a><a href='/collections/men-jeans' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 4/3; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1542272604-787c3835535d?w=700&q=80' style='width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;' alt='Jeans'></div><div style='padding: 32px; text-align: center;'><h3 style='color: #fff; font-size: 24px; margin-bottom: 8px; font-weight: 500;'>Jeans</h3><p style='color: #8a8d93; font-size: 15px;'>Perfect fit guaranteed</p></div></div></a></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "new_arrivals": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1400px; margin: 0 auto; padding: 100px 24px;'><h2 style='color: #fff; font-size: clamp(32px, 4vw, 48px); margin-bottom: 56px; text-align: center; font-weight: 500; letter-spacing: -0.02em;'>New Arrivals</h2><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px;'><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&q=80' style='width: 100%; height: 100%; object-fit: cover;' alt='Graphic Tee'></div><div style='padding: 24px;'><h3 style='color: #fff; font-size: 18px; margin-bottom: 6px; font-weight: 500;'>Graphic Print Tee</h3><p style='color: #25d0a6; font-size: 20px; font-weight: 600;'>$34.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80' style='width: 100%; height: 100%; object-fit: cover;' alt='Hoodie'></div><div style='padding: 24px;'><h3 style='color: #fff; font-size: 18px; margin-bottom: 6px; font-weight: 500;'>Premium Hoodie</h3><p style='color: #25d0a6; font-size: 20px; font-weight: 600;'>$64.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=80' style='width: 100%; height: 100%; object-fit: cover;' alt='Cargo Pants'></div><div style='padding: 24px;'><h3 style='color: #fff; font-size: 18px; margin-bottom: 6px; font-weight: 500;'>Cargo Pants</h3><p style='color: #25d0a6; font-size: 20px; font-weight: 600;'>$69.99</p></div></div></a><a href='#' style='text-decoration: none; display: block;'><div style='background: #0a0b0d; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; transition: all 0.4s ease;'><div style='aspect-ratio: 1; overflow: hidden; background: #12141a;'><img src='https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=500&q=80' style='width: 100%; height: 100%; object-fit: cover;' alt='Running Shoes'></div><div style='padding: 24px;'><h3 style='color: #fff; font-size: 18px; margin-bottom: 6px; font-weight: 500;'>Running Shoes</h3><p style='color: #25d0a6; font-size: 20px; font-weight: 600;'>$99.99</p></div></div></a></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "newsletter": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 700px; margin: 0 auto; padding: 120px 24px; text-align: center;'><h2 style='color: #fff; font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; font-weight: 500; letter-spacing: -0.02em;'>Stay In The Loop</h2><p style='color: #8a8d93; font-size: 18px; margin-bottom: 40px; line-height: 1.6;'>Get exclusive access to new products, special offers, and style tips.</p><form action='/contact#newsletter-form' method='post' accept-charset='UTF-8' style='display: flex; gap: 12px; max-width: 520px; margin: 0 auto; flex-wrap: wrap; justify-content: center;'><input type='hidden' name='contact[tags]' value='newsletter'><input type='email' name='contact[email]' placeholder='Enter your email' required style='flex: 1; min-width: 280px; padding: 18px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #0a0b0d; color: #fff; font-size: 16px; transition: all 0.3s ease;'><button type='submit' style='padding: 18px 40px; background: #25d0a6; color: #041310; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s ease;'>Subscribe</button></form></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "featured_products",
+    "shop_categories",
+    "new_arrivals",
+    "newsletter"
+  ]
+}

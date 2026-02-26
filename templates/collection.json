@@ -1,0 +1,24 @@
+{
+  \"sections\": {
+    \"collection-header\": {
+      \"type\": \"collection-header-modern\"
+    },
+    \"product-grid\": {
+      \"type\": \"product-grid-modern\",
+      \"settings\": {
+        \"collection\": \"{{ collection.handle }}\",
+        \"products_to_show\": 12,
+        \"show_view_all\": false,
+        \"full_width\": false
+      }
+    },
+    \"newsletter\": {
+      \"type\": \"newsletter-modern\"
+    }
+  },
+  \"order\": [
+    \"collection-header\",
+    \"product-grid\",
+    \"newsletter\"
+  ]
+}
