@@ -1,0 +1,273 @@
+<section class="custom-products-section">
+  <div class="container">
+    {% if section.settings.heading != blank %}
+      <div class="section-header">
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="section-subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="custom-products-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'product' %}
+          <div class="custom-product-card" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.product_link }}" class="product-link">
+              <div class="product-image-wrapper">
+                {% if block.settings.product_image %}
+                  <img src="{{ block.settings.product_image | image_url: width: 600 }}"
+                       alt="{{ block.settings.product_name | escape }}"
+                       loading="lazy"
+                       class="product-image">
+                {% else %}
+                  <div class="product-placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.show_sale_badge and block.settings.compare_price != blank and block.settings.compare_price > block.settings.price %}
+                  <span class="sale-badge">Sale</span>
+                {% endif %}
+              </div>
+
+              <div class="product-info">
+                <h3 class="product-name">{{ block.settings.product_name }}</h3>
+
+                <div class="product-price">
+                  {% if block.settings.compare_price != blank and block.settings.compare_price > block.settings.price %}
+                    <span class="price-sale">{{ block.settings.price }}</span>
+                    <span class="price-compare">{{ block.settings.compare_price }}</span>
+                  {% else %}
+                    <span class="price-regular">{{ block.settings.price }}</span>
+                  {% endif %}
+                </div>
+
+                {% if block.settings.product_description != blank %}
+                  <p class="product-description">{{ block.settings.product_description }}</p>
+                {% endif %}
+              </div>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .custom-products-section {
+    padding: 4rem 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #212121;
+    margin-bottom: 1rem;
+  }
+
+  .section-subheading {
+    font-size: 1.125rem;
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .custom-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .custom-products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .custom-product-card {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+  }
+
+  .custom-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .product-image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sale-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: #ff6b35;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .product-info {
+    padding: 1.5rem;
+  }
+
+  .product-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #212121;
+  }
+
+  .product-price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .price-regular,
+  .price-sale {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #212121;
+  }
+
+  .price-compare {
+    font-size: 1rem;
+    color: #6c757d;
+    text-decoration: line-through;
+  }
+
+  .product-description {
+    font-size: 0.875rem;
+    color: #6c757d;
+    line-height: 1.5;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom Products Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover our handpicked selection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product Name",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$99.00"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare at Price (optional)",
+          "info": "Show original price for sale items"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sale_badge",
+          "label": "Show Sale Badge",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "product_description",
+          "label": "Product Description (optional)"
+        },
+        {
+          "type": "url",
+          "id": "product_link",
+          "label": "Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Products Grid",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "account_header": {
+      "type": "account-header",
+      "settings": {
+        "heading": "My Account"
+      }
+    },
+    "account_content": {
+      "type": "account-content"
+    }
+  },
+  "order": ["account_header", "account_content"]
+}

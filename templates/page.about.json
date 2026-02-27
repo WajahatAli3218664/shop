@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "about_content": {
+      "type": "about-content",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Quality Products",
+            "description": "We source only the finest materials and work with skilled artisans to create products that last."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Sustainable",
+            "description": "Our commitment to sustainability means every product is made with the environment in mind."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Customer First",
+            "description": "Your satisfaction is our priority. We're here to help every step of the way."
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3"],
+      "settings": {
+        "heading": "About Us",
+        "subheading": "Crafting quality products with passion and purpose",
+        "content": "<p>Welcome to our store! We're dedicated to bringing you the finest products that combine style, comfort, and sustainability.</p><p>Our journey began with a simple idea: create products that people love while respecting our planet. Today, we're proud to offer a curated collection that reflects our values and commitment to excellence.</p><p>Every item in our store is carefully selected or crafted to meet our high standards. We believe in transparency, quality, and building lasting relationships with our customers.</p>"
+      }
+    }
+  },
+  "order": ["about_content"]
+}

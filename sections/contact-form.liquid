@@ -1,0 +1,320 @@
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-header">
+      <h1 class="contact-heading">{{ section.settings.heading }}</h1>
+      {% if section.settings.subheading != blank %}
+        <p class="contact-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        {% if section.settings.show_email %}
+          <div class="contact-item">
+            <h3>Email</h3>
+            <p>{{ section.settings.email }}</p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_phone %}
+          <div class="contact-item">
+            <h3>Phone</h3>
+            <p>{{ section.settings.phone }}</p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_address %}
+          <div class="contact-item">
+            <h3>Address</h3>
+            <p>{{ section.settings.address }}</p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_hours %}
+          <div class="contact-item">
+            <h3>Business Hours</h3>
+            <p>{{ section.settings.hours }}</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="contact-form-wrapper">
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <div class="form-success">
+              <p>Thanks for contacting us! We'll get back to you soon.</p>
+            </div>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="form-errors">
+              <p>Please fix the following errors:</p>
+              <ul>
+                {% for field in form.errors %}
+                  <li>{{ field | capitalize }} {{ form.errors.messages[field] }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="form-group">
+            <label for="contact-name">Name *</label>
+            <input type="text"
+                   id="contact-name"
+                   name="contact[name]"
+                   required
+                   placeholder="Your name">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email *</label>
+            <input type="email"
+                   id="contact-email"
+                   name="contact[email]"
+                   required
+                   placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone">Phone</label>
+            <input type="tel"
+                   id="contact-phone"
+                   name="contact[phone]"
+                   placeholder="Your phone number">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message"
+                      name="contact[body]"
+                      rows="6"
+                      required
+                      placeholder="How can we help you?"></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Send Message</button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 4rem 0;
+  }
+
+  .contact-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .contact-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #212121;
+    margin-bottom: 1rem;
+  }
+
+  .contact-subheading {
+    font-size: 1.25rem;
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 968px) {
+    .contact-wrapper {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-item p {
+    font-size: 1rem;
+    color: #6c757d;
+    line-height: 1.6;
+  }
+
+  .contact-form-wrapper {
+    background: #f8f9fa;
+    padding: 2.5rem;
+    border-radius: 1rem;
+  }
+
+  .form-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-errors {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-errors ul {
+    margin: 0.5rem 0 0 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.875rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #212121;
+  }
+
+  .submit-button {
+    width: 100%;
+    padding: 1rem;
+    background: #212121;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .submit-button:hover {
+    background: #000;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .contact-heading {
+      font-size: 2rem;
+    }
+
+    .contact-form-wrapper {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Contact Us"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "We'd love to hear from you"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email",
+      "label": "Show Email",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "info@example.com"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show Phone",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+1 (555) 123-4567"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_address",
+      "label": "Show Address",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "123 Main Street\nCity, State 12345"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hours",
+      "label": "Show Business Hours",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "hours",
+      "label": "Business Hours",
+      "default": "Monday - Friday: 9am - 6pm\nSaturday: 10am - 4pm\nSunday: Closed"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}

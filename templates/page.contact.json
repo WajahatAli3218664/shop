@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "contact_form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact Us",
+        "subheading": "We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+        "show_email": true,
+        "email": "support@yourstore.com",
+        "show_phone": true,
+        "phone": "+1 (555) 123-4567",
+        "show_address": true,
+        "address": "123 Main Street\nCity, State 12345\nUnited States",
+        "show_hours": true,
+        "hours": "Monday - Friday: 9:00 AM - 6:00 PM\nSaturday: 10:00 AM - 4:00 PM\nSunday: Closed"
+      }
+    }
+  },
+  "order": ["contact_form"]
+}

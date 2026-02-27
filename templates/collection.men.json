@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "collection_header": {
+      "type": "collection-header-modern",
+      "settings": {
+        "show_description": true,
+        "show_product_count": true,
+        "text_alignment": "center",
+        "height_mobile": 300,
+        "height_desktop": 400,
+        "overlay_opacity": 40,
+        "full_width": true
+      }
+    },
+    "product_grid": {
+      "type": "main-collection-products"
+    },
+    "custom_products": {
+      "type": "custom-products-grid",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product_name": "Men's Classic Shirt",
+            "price": "$79.00",
+            "product_link": "/collections/men"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product_name": "Men's Denim Jeans",
+            "price": "$99.00",
+            "product_link": "/collections/men"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product_name": "Men's Casual Jacket",
+            "price": "$149.00",
+            "product_link": "/collections/men"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product_name": "Men's Sneakers",
+            "price": "$129.00",
+            "product_link": "/collections/men"
+          }
+        }
+      },
+      "block_order": ["product_1", "product_2", "product_3", "product_4"],
+      "settings": {
+        "heading": "Featured Men's Products",
+        "subheading": "Discover our handpicked selection for men"
+      }
+    }
+  },
+  "order": ["collection_header", "product_grid", "custom_products"]
+}
