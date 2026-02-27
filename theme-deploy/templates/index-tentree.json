@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "tentree_hero": {
+      "type": "tentree-hero",
+      "settings": {
+        "title": "Comfort Meets Sustainability",
+        "subtitle": "Discover our earth-friendly collection",
+        "button_text": "Shop Now",
+        "button_link": "/collections/all"
+      }
+    },
+    "tentree_products": {
+      "type": "tentree-products",
+      "settings": {
+        "title": "Shop Our Collection",
+        "products_limit": 8
+      }
+    }
+  },
+  "order": [
+    "tentree_hero",
+    "tentree_products"
+  ]
+}

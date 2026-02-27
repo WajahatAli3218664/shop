@@ -1,0 +1,362 @@
+{% liquid
+  assign hero_class = 'hero-modern'
+  if section.settings.full_width
+    assign hero_class = hero_class | append: ' hero-modern--full-width'
+  endif
+  
+  if section.settings.text_alignment
+    assign hero_class = hero_class | append: ' hero-modern--' | append: section.settings.text_alignment
+  endif
+%}
+
+<section class="{{ hero_class }} section spacing-style" 
+         style="
+           --hero-min-height: {{ section.settings.height_mobile }}px;
+           --hero-min-height-desktop: {{ section.settings.height_desktop }}px;
+           --hero-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+         ">
+  
+  {% if section.settings.image %}
+    <div class="hero-modern__media">
+      <img src="{{ section.settings.image | image_url: width: 1920 }}"
+           alt="{{ section.settings.image.alt | escape }}"
+           loading="lazy"
+           width="{{ section.settings.image.width }}"
+           height="{{ section.settings.image.height }}"
+           class="hero-modern__image">
+      {% if section.settings.overlay_opacity > 0 %}
+        <div class="hero-modern__overlay"></div>
+      {% endif %}
+    </div>
+  {% endif %}
+  
+  <div class="hero-modern__content container">
+    <div class="hero-modern__text-wrapper">
+      {% if section.settings.subtitle %}
+        <p class="hero-modern__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      
+      {% if section.settings.title %}
+        <h1 class="hero-modern__title">{{ section.settings.title }}</h1>
+      {% endif %}
+      
+      {% if section.settings.description %}
+        <div class="hero-modern__description">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+      
+      {% if section.settings.button_text and section.settings.button_link %}
+        <div class="hero-modern__actions">
+          <a href="{{ section.settings.button_link }}" 
+             class="button button--primary hero-modern__button">
+            {{ section.settings.button_text }}
+          </a>
+          
+          {% if section.settings.button_text_2 and section.settings.button_link_2 %}
+            <a href="{{ section.settings.button_link_2 }}" 
+               class="button button--secondary hero-modern__button">
+              {{ section.settings.button_text_2 }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--hero-min-height, 400px);
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+  
+  @media (min-width: 750px) {
+    .hero-modern {
+      min-height: var(--hero-min-height-desktop, 600px);
+    }
+  }
+  
+  .hero-modern__media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  
+  .hero-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .hero-modern__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--hero-overlay-opacity, 0.3));
+    z-index: 2;
+  }
+  
+  .hero-modern__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem 1rem;
+  }
+  
+  .hero-modern__text-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .hero-modern--left .hero-modern__text-wrapper {
+    margin: 0;
+    text-align: left;
+  }
+  
+  .hero-modern--right .hero-modern__text-wrapper {
+    margin: 0 0 0 auto;
+    text-align: right;
+  }
+  
+  .hero-modern__subtitle {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-modern-accent, #ff6b35);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .hero-modern__title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--color-modern-primary, #212121);
+  }
+  
+  .hero-modern__description {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-modern-text-light, #6c757d);
+    margin-bottom: 2rem;
+  }
+  
+  .hero-modern__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .hero-modern--left .hero-modern__actions {
+    justify-content: flex-start;
+  }
+  
+  .hero-modern--right .hero-modern__actions {
+    justify-content: flex-end;
+  }
+  
+  .hero-modern__button {
+    min-width: 160px;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hero-modern__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Full width variant */
+  .hero-modern--full-width {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+  
+  /* Animation */
+  .hero-modern__text-wrapper > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .hero-modern__subtitle {
+    animation-delay: 0.1s;
+  }
+  
+  .hero-modern__title {
+    animation-delay: 0.2s;
+  }
+  
+  .hero-modern__description {
+    animation-delay: 0.3s;
+  }
+  
+  .hero-modern__actions {
+    animation-delay: 0.4s;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .hero-modern__content {
+      padding: 1.5rem 1rem;
+    }
+    
+    .hero-modern__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .hero-modern__button {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Discover Amazing Products"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Experience the perfect blend of comfort, style, and sustainability with our carefully curated collection.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Primary button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Secondary button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Mobile height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Desktop height",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 600
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Hero"
+    }
+  ]
+}
+{% endschema %}

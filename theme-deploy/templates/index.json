@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "hero_custom_dark": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<section class='custom-hero-banner'><div class='custom-hero-banner__content'><h1>Men's latest style, all in one place</h1><p>Premium men tees, shirts, jeans, shoes and accessories curated for WajahatEcom.</p><div class='custom-hero-banner__actions'><a href='/collections/men-best-sellers' class='button button-primary'>Shop men best sellers</a><a href='/collections/men-new-arrivals' class='button button-secondary'>Explore new arrivals</a></div></div></section>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "features_section": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 48px 20px;'><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; text-align: center;'><div><div style='font-size: 32px; margin-bottom: 12px;'>🚚</div><h3 style='color: #fff; margin-bottom: 8px; font-size: 18px;'>Free Shipping</h3><p style='color: #b2b4ba; font-size: 14px;'>On orders over $50</p></div><div><div style='font-size: 32px; margin-bottom: 12px;'>✨</div><h3 style='color: #fff; margin-bottom: 8px; font-size: 18px;'>Premium Quality</h3><p style='color: #b2b4ba; font-size: 14px;'>Handpicked products</p></div><div><div style='font-size: 32px; margin-bottom: 12px;'>🔄</div><h3 style='color: #fff; margin-bottom: 8px; font-size: 18px;'>Easy Returns</h3><p style='color: #b2b4ba; font-size: 14px;'>30-day return policy</p></div><div><div style='font-size: 32px; margin-bottom: 12px;'>💳</div><h3 style='color: #fff; margin-bottom: 8px; font-size: 18px;'>Secure Payment</h3><p style='color: #b2b4ba; font-size: 14px;'>100% secure checkout</p></div></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "collections_heading": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 0 20px;'><h2 style='color: #fff; font-size: clamp(28px, 4vw, 36px); margin-bottom: 8px; text-align: center;'>Shop by Category</h2><p style='color: #b2b4ba; text-align: center; font-size: 16px;'>Discover our curated collections</p></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 32,
+        "padding-block-end": 16
+      }
+    },
+    "collection_discovery": {
+      "type": "collection-list",
+      "settings": {
+        "collection_list": [
+          "men-tshirts",
+          "men-shirts",
+          "men-jeans",
+          "men-shoes",
+          "men-accessories"
+        ],
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 3,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 12,
+        "color_scheme": "scheme-5",
+        "padding-block-start": 48,
+        "padding-block-end": 28
+      }
+    },
+    "bestsellers_heading": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 0 20px;'><h2 style='color: #fff; font-size: clamp(28px, 4vw, 36px); margin-bottom: 8px;'>Best Sellers</h2><p style='color: #b2b4ba; font-size: 16px;'>Most popular items this month</p></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 32,
+        "padding-block-end": 16
+      }
+    },
+    "best_sellers_showcase": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 20px;'><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;'><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px; transition: transform 0.3s;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Premium T-Shirt'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Premium Cotton T-Shirt</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$29.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Casual Shirt'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Casual Denim Shirt</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$49.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1542272604-787c3835535d?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Slim Fit Jeans'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Slim Fit Jeans</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$79.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Sneakers'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Classic Sneakers</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$89.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Polo Shirt'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Classic Polo Shirt</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$39.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1603252109303-2751441dd157?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Leather Watch'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Leather Watch</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$129.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Backpack'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Travel Backpack</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$59.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Sunglasses'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Aviator Sunglasses</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$69.99</p></div></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 20,
+        "padding-block-end": 42
+      }
+    },
+    "promo_banner": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 48px 20px;'><div style='background: linear-gradient(135deg, #25d0a6 0%, #12b692 100%); border-radius: 20px; padding: 48px 32px; text-align: center;'><h2 style='color: #041310; font-size: clamp(24px, 4vw, 32px); margin-bottom: 12px; font-weight: 700;'>Special Offer - Get 20% Off</h2><p style='color: #041310; font-size: 18px; margin-bottom: 24px; opacity: 0.9;'>Use code <strong>WELCOME20</strong> at checkout</p><a href='/collections/all' style='display: inline-block; background: #041310; color: #25d0a6; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s;'>Shop Now</a></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "newarrivals_heading": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 0 20px;'><h2 style='color: #fff; font-size: clamp(28px, 4vw, 36px); margin-bottom: 8px;'>New Arrivals</h2><p style='color: #b2b4ba; font-size: 16px;'>Fresh styles just landed</p></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 32,
+        "padding-block-end": 16
+      }
+    },
+    "new_arrivals_showcase": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 1200px; margin: 0 auto; padding: 20px;'><div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;'><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px; transition: transform 0.3s;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Graphic Tee'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Graphic Print Tee</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$34.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Hoodie'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Premium Hoodie</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$64.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Cargo Pants'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Cargo Pants</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$69.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Running Shoes'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Running Shoes</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$99.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Bomber Jacket'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Bomber Jacket</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$119.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Leather Belt'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Leather Belt</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$44.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Baseball Cap'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Baseball Cap</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$24.99</p></div><div style='background: linear-gradient(180deg, #15181d 0%, #0f1216 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px;'><div style='border-radius: 10px; overflow: hidden; margin-bottom: 12px;'><img src='https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=400' style='width: 100%; height: 280px; object-fit: cover;' alt='Wallet'></div><h3 style='color: #fff; font-size: 16px; margin-bottom: 6px;'>Leather Wallet</h3><p style='color: #25d0a6; font-size: 18px; font-weight: 600;'>$39.99</p></div></div></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 20,
+        "padding-block-end": 42
+      }
+    },
+    "newsletter_section": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style='max-width: 600px; margin: 0 auto; padding: 64px 20px; text-align: center;'><h2 style='color: #fff; font-size: clamp(24px, 4vw, 32px); margin-bottom: 12px;'>Stay Updated</h2><p style='color: #b2b4ba; font-size: 16px; margin-bottom: 32px;'>Subscribe to get special offers, free giveaways, and updates</p><form action='/contact#newsletter-form' method='post' accept-charset='UTF-8' style='display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap;'><input type='hidden' name='contact[tags]' value='newsletter'><input type='email' name='contact[email]' placeholder='Enter your email' required style='flex: 1; min-width: 250px; padding: 14px 20px; border-radius: 8px; border: 1px solid #2b2f36; background: #111214; color: #f4f4f5; font-size: 16px;'><button type='submit' style='padding: 14px 32px; background: #25d0a6; color: #041310; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 16px;'>Subscribe</button></form></div>",
+        "color_scheme": "scheme-5",
+        "section_width": "full-width",
+        "padding-block-start": 32,
+        "padding-block-end": 64
+      }
+    }
+  },
+  "order": [
+    "hero_custom_dark",
+    "features_section",
+    "collections_heading",
+    "collection_discovery",
+    "bestsellers_heading",
+    "best_sellers_showcase",
+    "promo_banner",
+    "newarrivals_heading",
+    "new_arrivals_showcase",
+    "newsletter_section"
+  ]
+}

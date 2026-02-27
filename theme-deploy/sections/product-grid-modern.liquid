@@ -1,0 +1,384 @@
+{% liquid
+  assign collection = collections[section.settings.collection]
+  assign products_to_show = section.settings.products_to_show | default: 8
+  
+  assign grid_class = 'product-grid-modern'
+  if section.settings.full_width
+    assign grid_class = grid_class | append: ' product-grid-modern--full-width'
+  endif
+%}
+
+<section class="{{ grid_class }} section spacing-style">
+  <div class="container">
+    {% if section.settings.title %}
+      <div class="product-grid-modern__header">
+        <h2 class="product-grid-modern__title">{{ section.settings.title }}</h2>
+        {% if section.settings.description %}
+          <div class="product-grid-modern__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    {% if collection and collection.products.size > 0 %}
+      <div class="product-grid-modern__grid">
+        {% for product in collection.products limit: products_to_show %}
+          <div class="product-card-modern">
+            <a href="{{ product.url }}" class="product-card-modern__link">
+              <div class="product-card-modern__image-wrapper">
+                {% if product.featured_media %}
+                  <img src="{{ product.featured_media | image_url: width: 400 }}"
+                       alt="{{ product.featured_media.alt | escape }}"
+                       loading="lazy"
+                       width="400"
+                       height="400"
+                       class="product-card-modern__image">
+                  
+                  {% if product.media[1] %}
+                    <img src="{{ product.media[1] | image_url: width: 400 }}"
+                         alt="{{ product.media[1].alt | escape }}"
+                         loading="lazy"
+                         width="400"
+                         height="400"
+                         class="product-card-modern__image product-card-modern__image--hover">
+                  {% endif %}
+                {% else %}
+                  <div class="product-card-modern__placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {% endif %}
+                
+                {% if product.compare_at_price > product.price %}
+                  <span class="product-card-modern__badge">Sale</span>
+                {% endif %}
+              </div>
+              
+              <div class="product-card-modern__content">
+                <h3 class="product-card-modern__title">{{ product.title }}</h3>
+                
+                <div class="product-card-modern__price">
+                  {% if product.compare_at_price > product.price %}
+                    <span class="product-card-modern__price--sale">{{ product.price | money }}</span>
+                    <span class="product-card-modern__price--compare">{{ product.compare_at_price | money }}</span>
+                  {% else %}
+                    <span class="product-card-modern__price--regular">{{ product.price | money }}</span>
+                  {% endif %}
+                </div>
+                
+                {% if product.variants.size > 1 %}
+                  <div class="product-card-modern__variants">
+                    {% assign color_option = product.options_with_values | where: 'name', 'Color' | first %}
+                    {% if color_option and color_option.values.size > 1 %}
+                      <div class="product-card-modern__colors">
+                        {% for value in color_option.values limit: 4 %}
+                          <span class="product-card-modern__color-swatch" 
+                                style="background-color: {{ value | downcase | replace: ' ', '' }}"></span>
+                        {% endfor %}
+                        {% if color_option.values.size > 4 %}
+                          <span class="product-card-modern__color-count">+{{ color_option.values.size | minus: 4 }}</span>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </a>
+            
+            <div class="product-card-modern__actions">
+              <button type="button" 
+                      class="product-card-modern__quick-add button button--primary"
+                      data-product-id="{{ product.id }}">
+                Quick Add
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      
+      {% if section.settings.show_view_all and collection.products.size > products_to_show %}
+        <div class="product-grid-modern__footer">
+          <a href="{{ collection.url }}" class="button button--secondary">
+            View All {{ collection.title }}
+          </a>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="product-grid-modern__empty">
+        <p>No products found in this collection.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .product-grid-modern {
+    padding: 4rem 0;
+  }
+  
+  .product-grid-modern__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .product-grid-modern__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-modern-primary, #212121);
+  }
+  
+  .product-grid-modern__description {
+    font-size: 1.125rem;
+    color: var(--color-modern-text-light, #6c757d);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .product-grid-modern__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .product-grid-modern__grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  
+  .product-card-modern {
+    position: relative;
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--color-modern-border, #e9ecef);
+  }
+  
+  .product-card-modern:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .product-card-modern__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .product-card-modern__image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-modern-secondary, #f8f9fa);
+  }
+  
+  .product-card-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+  
+  .product-card-modern__image--hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  
+  .product-card-modern:hover .product-card-modern__image--hover {
+    opacity: 1;
+  }
+  
+  .product-card-modern:hover .product-card-modern__image:not(.product-card-modern__image--hover) {
+    opacity: 0;
+  }
+  
+  .product-card-modern__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--color-modern-accent, #ff6b35);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+  
+  .product-card-modern__content {
+    padding: 1.5rem;
+  }
+  
+  .product-card-modern__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    color: var(--color-modern-primary, #212121);
+  }
+  
+  .product-card-modern__price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .product-card-modern__price--regular,
+  .product-card-modern__price--sale {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-modern-primary, #212121);
+  }
+  
+  .product-card-modern__price--compare {
+    font-size: 1rem;
+    color: var(--color-modern-text-light, #6c757d);
+    text-decoration: line-through;
+  }
+  
+  .product-card-modern__colors {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .product-card-modern__color-swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .product-card-modern__color-count {
+    font-size: 0.875rem;
+    color: var(--color-modern-text-light, #6c757d);
+    font-weight: 500;
+  }
+  
+  .product-card-modern__actions {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .product-card-modern:hover .product-card-modern__actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .product-card-modern__quick-add {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+  }
+  
+  .product-grid-modern__footer {
+    text-align: center;
+  }
+  
+  .product-grid-modern__empty {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--color-modern-text-light, #6c757d);
+  }
+  
+  /* Full width variant */
+  .product-grid-modern--full-width {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+  
+  /* Animation */
+  .product-card-modern {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .product-card-modern:nth-child(1) { animation-delay: 0.1s; }
+  .product-card-modern:nth-child(2) { animation-delay: 0.2s; }
+  .product-card-modern:nth-child(3) { animation-delay: 0.3s; }
+  .product-card-modern:nth-child(4) { animation-delay: 0.4s; }
+  .product-card-modern:nth-child(5) { animation-delay: 0.5s; }
+  .product-card-modern:nth-child(6) { animation-delay: 0.6s; }
+  .product-card-modern:nth-child(7) { animation-delay: 0.7s; }
+  .product-card-modern:nth-child(8) { animation-delay: 0.8s; }
+</style>
+
+{% schema %}
+{
+  "name": "Modern Product Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover our most popular products, carefully selected for their quality and style.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Product Grid"
+    }
+  ]
+}
+{% endschema %}
