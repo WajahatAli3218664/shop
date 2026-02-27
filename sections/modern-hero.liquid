@@ -1,0 +1,41 @@
+<section class="modern-hero">
+  <div class="modern-hero__content">
+    <h1 class="modern-hero__title">{{ section.settings.title | default: "Premium Fashion" }}</h1>
+    <p class="modern-hero__subtitle">{{ section.settings.subtitle | default: "Discover Your Style" }}</p>
+    <a href="{{ section.settings.button_link | default: '/collections/all' }}" class="modern-hero__cta">
+      {{ section.settings.button_text | default: "Shop Now" }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Modern Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Premium Fashion"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Discover Your Style"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [{"name": "Modern Hero"}]
+}
+{% endschema %}

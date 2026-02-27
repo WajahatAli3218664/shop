@@ -1,0 +1,249 @@
+{% paginate collections by 12 %}
+<section class="collection-list-modern">
+  <div class="container">
+    {% if collections.size > 0 %}
+      <div class="collection-list-modern__grid">
+        {% for collection in collections %}
+          <a href="{{ collection.url }}" class="collection-card-modern">
+            <div class="collection-card-modern__image-wrapper">
+              {% if collection.featured_image %}
+                <img src="{{ collection.featured_image | image_url: width: 600 }}"
+                     alt="{{ collection.featured_image.alt | escape }}"
+                     loading="lazy"
+                     class="collection-card-modern__image">
+              {% else %}
+                <div class="collection-card-modern__placeholder">
+                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                </div>
+              {% endif %}
+              <div class="collection-card-modern__overlay"></div>
+            </div>
+            
+            <div class="collection-card-modern__content">
+              <h3 class="collection-card-modern__title">{{ collection.title }}</h3>
+              {% if collection.products_count > 0 %}
+                <p class="collection-card-modern__count">
+                  {{ collection.products_count }} 
+                  {% if collection.products_count == 1 %}product{% else %}products{% endif %}
+                </p>
+              {% endif %}
+              <span class="collection-card-modern__button">Shop Now →</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+      
+      {% if paginate.pages > 1 %}
+        <div class="collection-list-modern__pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination__link">← Previous</a>
+          {% endif %}
+          
+          <span class="pagination__current">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination__link">Next →</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="collection-list-modern__empty">
+        <p>No collections found.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endpaginate %}
+
+<style>
+  .collection-list-modern {
+    padding: 4rem 0;
+    background: #f8f9fa;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .collection-list-modern__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .collection-list-modern__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+  
+  .collection-card-modern {
+    position: relative;
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  }
+  
+  .collection-card-modern:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+  
+  .collection-card-modern__image-wrapper {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #e9ecef;
+  }
+  
+  .collection-card-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .collection-card-modern:hover .collection-card-modern__image {
+    transform: scale(1.1);
+  }
+  
+  .collection-card-modern__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  .collection-card-modern:hover .collection-card-modern__overlay {
+    opacity: 1;
+  }
+  
+  .collection-card-modern__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .collection-card-modern__placeholder svg {
+    width: 50%;
+    height: 50%;
+    opacity: 0.3;
+  }
+  
+  .collection-card-modern__content {
+    padding: 2rem;
+  }
+  
+  .collection-card-modern__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #212121;
+    line-height: 1.3;
+  }
+  
+  .collection-card-modern__count {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  
+  .collection-card-modern__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #212121;
+    color: white;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+  }
+  
+  .collection-card-modern:hover .collection-card-modern__button {
+    background: #000;
+    transform: translateX(4px);
+  }
+  
+  .collection-list-modern__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+  
+  .pagination__link {
+    padding: 0.75rem 1.5rem;
+    background: white;
+    color: #212121;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .pagination__link:hover {
+    background: #212121;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .pagination__current {
+    font-weight: 500;
+    color: #6c757d;
+  }
+  
+  .collection-list-modern__empty {
+    text-align: center;
+    padding: 4rem 0;
+    color: #6c757d;
+    font-size: 1.125rem;
+  }
+  
+  /* Animation */
+  .collection-card-modern {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .collection-card-modern:nth-child(1) { animation-delay: 0.1s; }
+  .collection-card-modern:nth-child(2) { animation-delay: 0.2s; }
+  .collection-card-modern:nth-child(3) { animation-delay: 0.3s; }
+  .collection-card-modern:nth-child(4) { animation-delay: 0.4s; }
+  .collection-card-modern:nth-child(5) { animation-delay: 0.5s; }
+  .collection-card-modern:nth-child(6) { animation-delay: 0.6s; }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern Collection List",
+  "tag": "section"
+}
+{% endschema %}

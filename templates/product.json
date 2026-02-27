@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information-modern"
+    },
+    "recommendations": {
+      "type": "product-recommendations"
+    }
+  },
+  "order": ["main", "recommendations"]
+}

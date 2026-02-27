@@ -1,0 +1,185 @@
+/* Tentree-Inspired Clean Design */
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-forest: #2d5016;
+  --color-sage: #8b9d83;
+  --color-sand: #f5f1e8;
+  --color-gray: #4a4a4a;
+  --color-light-gray: #f8f8f8;
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-gray);
+  background: var(--color-white);
+  line-height: 1.6;
+}
+
+/* Header */
+.shopify-section-group-header-group {
+  background: var(--color-white);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Hero Section */
+.tentree-hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-light-gray);
+}
+
+.tentree-hero__image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tentree-hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--color-white);
+  padding: 2rem;
+}
+
+.tentree-hero__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.tentree-hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.tentree-hero__cta {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--color-white);
+  color: var(--color-black);
+  text-decoration: none;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+}
+
+.tentree-hero__cta:hover {
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+/* Products Section */
+.tentree-products {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.tentree-products__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tentree-products__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 0.5rem;
+}
+
+.tentree-products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.tentree-product-card {
+  background: var(--color-white);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.tentree-product-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--color-light-gray);
+  margin-bottom: 1rem;
+}
+
+.tentree-product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.tentree-product-card:hover .tentree-product-card__image {
+  transform: scale(1.05);
+}
+
+.tentree-product-card__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--color-forest);
+  color: var(--color-white);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tentree-product-card__content {
+  padding: 0 0.5rem;
+}
+
+.tentree-product-card__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-black);
+  margin-bottom: 0.5rem;
+}
+
+.tentree-product-card__price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gray);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .tentree-hero {
+    height: 60vh;
+    min-height: 400px;
+  }
+  
+  .tentree-products {
+    padding: 3rem 1rem;
+  }
+  
+  .tentree-products__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+}

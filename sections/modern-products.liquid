@@ -1,0 +1,64 @@
+{% assign collection = collections[section.settings.collection] %}
+
+<section class="modern-products">
+  <div class="modern-products__header">
+    <h2 class="modern-products__title">{{ section.settings.title | default: "Featured Collection" }}</h2>
+    <p class="modern-products__subtitle">{{ section.settings.subtitle | default: "Shop Our Latest" }}</p>
+  </div>
+  
+  {% if collection and collection.products.size > 0 %}
+    <div class="modern-products__grid">
+      {% for product in collection.products limit: 8 %}
+        <article class="modern-product-card">
+          <a href="{{ product.url }}">
+            <div class="modern-product-card__image-wrapper">
+              {% if product.featured_media %}
+                <img src="{{ product.featured_media | image_url: width: 600 }}" 
+                     alt="{{ product.title }}" 
+                     class="modern-product-card__image">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'modern-product-card__image' }}
+              {% endif %}
+              
+              {% if product.compare_at_price > product.price %}
+                <span class="modern-product-card__badge">Sale</span>
+              {% endif %}
+            </div>
+            
+            <div class="modern-product-card__content">
+              <h3 class="modern-product-card__title">{{ product.title }}</h3>
+              <p class="modern-product-card__price">{{ product.price | money }}</p>
+              <button class="modern-product-card__button">Add to Cart</button>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Modern Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Shop Our Latest"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [{"name": "Modern Products"}]
+}
+{% endschema %}

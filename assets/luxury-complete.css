@@ -1,0 +1,403 @@
+/* Luxury Fashion Website - Complete CSS */
+
+:root {
+  --primary: #1a1a1a;
+  --secondary: #f5f5f5;
+  --accent: #d4af37;
+  --white: #ffffff;
+  --text: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* Luxury Navbar */
+.luxury-navbar {
+  background: var(--white);
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.luxury-navbar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.luxury-navbar__logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.luxury-navbar__menu {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.luxury-navbar__link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.luxury-navbar__link:hover {
+  color: var(--accent);
+}
+
+.luxury-navbar__icons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Hero Slider */
+.luxury-slider {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.luxury-slider__slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.luxury-slider__slide.active {
+  opacity: 1;
+}
+
+.luxury-slider__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.luxury-slider__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--white);
+  z-index: 2;
+}
+
+.luxury-slider__title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.luxury-slider__subtitle {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.luxury-slider__cta {
+  display: inline-block;
+  padding: 1.25rem 3.5rem;
+  background: var(--accent);
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+  border: 2px solid var(--accent);
+}
+
+.luxury-slider__cta:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.luxury-slider__dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 3;
+}
+
+.luxury-slider__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.luxury-slider__dot.active {
+  background: var(--white);
+  width: 40px;
+  border-radius: 6px;
+}
+
+/* Featured Categories */
+.luxury-categories {
+  max-width: 1400px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+.luxury-categories__title {
+  text-align: center;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 4rem;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.luxury-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.luxury-category-card {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.luxury-category-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.luxury-category-card:hover .luxury-category-card__image {
+  transform: scale(1.1);
+}
+
+.luxury-category-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+}
+
+.luxury-category-card__title {
+  color: var(--white);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Products Grid */
+.luxury-products {
+  max-width: 1400px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+.luxury-products__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.luxury-products__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+
+.luxury-products__subtitle {
+  font-size: 1.25rem;
+  color: var(--text);
+  font-weight: 300;
+}
+
+.luxury-products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 3rem;
+}
+
+.luxury-product-card {
+  background: var(--white);
+  transition: transform 0.3s;
+}
+
+.luxury-product-card:hover {
+  transform: translateY(-10px);
+}
+
+.luxury-product-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--secondary);
+  margin-bottom: 1.5rem;
+}
+
+.luxury-product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.luxury-product-card:hover .luxury-product-card__image {
+  transform: scale(1.05);
+}
+
+.luxury-product-card__badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--accent);
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.luxury-product-card__content {
+  padding: 0 1rem;
+}
+
+.luxury-product-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.luxury-product-card__price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.luxury-product-card__button {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.luxury-product-card__button:hover {
+  background: transparent;
+  color: var(--primary);
+}
+
+/* Luxury Footer */
+.luxury-footer {
+  background: var(--primary);
+  color: var(--white);
+  padding: 5rem 2rem 2rem;
+  margin-top: 6rem;
+}
+
+.luxury-footer__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.luxury-footer__section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.luxury-footer__link {
+  display: block;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+}
+
+.luxury-footer__link:hover {
+  color: var(--accent);
+}
+
+.luxury-footer__bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .luxury-navbar__menu {
+    display: none;
+  }
+  
+  .luxury-slider {
+    height: 70vh;
+  }
+  
+  .luxury-categories__grid,
+  .luxury-products__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .luxury-category-card {
+    height: 400px;
+  }
+}

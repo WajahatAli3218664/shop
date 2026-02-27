@@ -1,47 +1,45 @@
 {
-  \"sections\": {
-    \"hero\": {
-      \"type\": \"hero-modern\",
-      \"settings\": {
-        \"title\": \"Comfort Meets Style\",
-        \"subtitle\": \"New Collection\",
-        \"description\": \"<p>Discover our latest collection of sustainable, comfortable products designed for modern living.</p>\",
-        \"button_text\": \"Shop Now\",
-        \"button_link\": \"/collections/all\",
-        \"button_text_2\": \"Learn More\",
-        \"button_link_2\": \"/pages/about\",
-        \"text_alignment\": \"center\",
-        \"full_width\": true,
-        \"height_mobile\": 500,
-        \"height_desktop\": 700,
-        \"overlay_opacity\": 30
+  "sections": {
+    "luxury_slider": {
+      "type": "luxury-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "title": "Luxury Fashion",
+            "subtitle": "Discover Elegance",
+            "button_text": "Shop Now",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "title": "New Collection",
+            "subtitle": "Premium Quality",
+            "button_text": "Explore",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "title": "Exclusive Designs",
+            "subtitle": "Limited Edition",
+            "button_text": "Shop Now",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"]
+    },
+    "luxury_products": {
+      "type": "luxury-products",
+      "settings": {
+        "title": "Featured Collection",
+        "subtitle": "Curated Selection of Premium Products"
       }
-    },
-    \"featured-products\": {
-      \"type\": \"product-grid-modern\",
-      \"settings\": {
-        \"title\": \"Featured Products\",
-        \"description\": \"<p>Discover our most popular products, carefully selected for their quality and style.</p>\",
-        \"products_to_show\": 8,
-        \"show_view_all\": true,
-        \"full_width\": false
-      }
-    },
-    \"text-with-image\": {
-      \"type\": \"text-with-image-modern\"
-    },
-    \"testimonials\": {
-      \"type\": \"testimonials-modern\"
-    },
-    \"newsletter\": {
-      \"type\": \"newsletter-modern\"
     }
   },
-  \"order\": [
-    \"hero\",
-    \"featured-products\",
-    \"text-with-image\",
-    \"testimonials\",
-    \"newsletter\"
-  ]
+  "order": ["luxury_slider", "luxury_products"]
 }

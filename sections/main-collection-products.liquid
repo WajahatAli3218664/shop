@@ -1,0 +1,291 @@
+{% paginate collection.products by 12 %}
+<section class="collection-products section" {% if section.settings.background_image %}style="background-image: url('{{ section.settings.background_image | image_url: width: 1920 }}');"{% endif %}>
+  <div class="container">
+    {% if section.settings.banner_image %}
+      <div class="collection-products__banner">
+        <img src="{{ section.settings.banner_image | image_url: width: 1200 }}"
+             alt="Collection banner"
+             loading="lazy"
+             class="collection-products__banner-image">
+      </div>
+    {% endif %}
+    {% if collection.products.size > 0 %}
+      <div class="collection-products__grid">
+        {% for product in collection.products %}
+          <div class="product-card-modern">
+            <a href="{{ product.url }}" class="product-card-modern__link">
+              <div class="product-card-modern__image-wrapper">
+                {% if product.featured_media %}
+                  <img src="{{ product.featured_media | image_url: width: 400 }}"
+                       alt="{{ product.featured_media.alt | escape }}"
+                       loading="lazy"
+                       width="400"
+                       height="400"
+                       class="product-card-modern__image">
+                  
+                  {% if product.media[1] %}
+                    <img src="{{ product.media[1] | image_url: width: 400 }}"
+                         alt="{{ product.media[1].alt | escape }}"
+                         loading="lazy"
+                         width="400"
+                         height="400"
+                         class="product-card-modern__image product-card-modern__image--hover">
+                  {% endif %}
+                {% elsif section.settings.default_product_image %}
+                  <img src="{{ section.settings.default_product_image | image_url: width: 400 }}"
+                       alt="{{ product.title | escape }}"
+                       loading="lazy"
+                       width="400"
+                       height="400"
+                       class="product-card-modern__image">
+                {% else %}
+                  <div class="product-card-modern__placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {% endif %}
+                
+                {% if product.compare_at_price > product.price %}
+                  <span class="product-card-modern__badge">Sale</span>
+                {% endif %}
+              </div>
+              
+              <div class="product-card-modern__content">
+                <h3 class="product-card-modern__title">{{ product.title }}</h3>
+                
+                <div class="product-card-modern__price">
+                  {% if product.compare_at_price > product.price %}
+                    <span class="product-card-modern__price--sale">{{ product.price | money }}</span>
+                    <span class="product-card-modern__price--compare">{{ product.compare_at_price | money }}</span>
+                  {% else %}
+                    <span class="product-card-modern__price--regular">{{ product.price | money }}</span>
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+      
+      {% if paginate.pages > 1 %}
+        <div class="collection-products__pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination__link">← Previous</a>
+          {% endif %}
+          
+          <span class="pagination__current">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination__link">Next →</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="collection-products__empty">
+        <p>No products found in this collection.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endpaginate %}
+
+<style>
+  .collection-products {
+    padding: 4rem 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+  }
+
+  .collection-products__banner {
+    margin-bottom: 3rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .collection-products__banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .collection-products__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .collection-products__grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  
+  .product-card-modern {
+    position: relative;
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e9ecef;
+  }
+  
+  .product-card-modern:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .product-card-modern__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .product-card-modern__image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+  
+  .product-card-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+  
+  .product-card-modern__image--hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  
+  .product-card-modern:hover .product-card-modern__image--hover {
+    opacity: 1;
+  }
+  
+  .product-card-modern:hover .product-card-modern__image:not(.product-card-modern__image--hover) {
+    opacity: 0;
+  }
+  
+  .product-card-modern__badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: #ff6b35;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+  
+  .product-card-modern__content {
+    padding: 1.5rem;
+  }
+  
+  .product-card-modern__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    color: #212121;
+  }
+  
+  .product-card-modern__price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .product-card-modern__price--regular,
+  .product-card-modern__price--sale {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #212121;
+  }
+  
+  .product-card-modern__price--compare {
+    font-size: 1rem;
+    color: #6c757d;
+    text-decoration: line-through;
+  }
+  
+  .collection-products__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+  
+  .pagination__link {
+    padding: 0.75rem 1.5rem;
+    background: #212121;
+    color: white;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .pagination__link:hover {
+    background: #000;
+    transform: translateY(-2px);
+  }
+  
+  .pagination__current {
+    font-weight: 500;
+    color: #6c757d;
+  }
+  
+  .collection-products__empty {
+    text-align: center;
+    padding: 3rem 0;
+    color: #6c757d;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner & Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Image",
+      "info": "Displays above the product grid"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Background image for the entire section"
+    },
+    {
+      "type": "header",
+      "content": "Product Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "default_product_image",
+      "label": "Default product image",
+      "info": "Shown when a product has no featured image"
+    }
+  ]
+}
+{% endschema %}

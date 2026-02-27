@@ -1,0 +1,371 @@
+<section class="product-modern section">
+  <div class="container">
+    <div class="product-modern__grid">
+      <div class="product-modern__media">
+        {% if product.media.size > 0 %}
+          <div class="product-modern__gallery">
+            <div class="product-modern__main-image">
+              <img src="{{ product.featured_media | image_url: width: 800 }}"
+                   alt="{{ product.featured_media.alt | escape }}"
+                   id="mainProductImage"
+                   class="product-modern__image">
+            </div>
+            
+            {% if product.media.size > 1 %}
+              <div class="product-modern__thumbnails">
+                {% for media in product.media limit: 4 %}
+                  <button type="button" 
+                          class="product-modern__thumbnail {% if forloop.first %}active{% endif %}"
+                          data-media-url="{{ media | image_url: width: 800 }}">
+                    <img src="{{ media | image_url: width: 150 }}"
+                         alt="{{ media.alt | escape }}"
+                         class="product-modern__thumbnail-image">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="product-modern__placeholder">
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+      
+      <div class="product-modern__info">
+        <h1 class="product-modern__title">{{ product.title }}</h1>
+        
+        <div class="product-modern__price">
+          {% if product.compare_at_price > product.price %}
+            <span class="product-modern__price--sale">{{ product.price | money }}</span>
+            <span class="product-modern__price--compare">{{ product.compare_at_price | money }}</span>
+            <span class="product-modern__badge">Save {{ product.compare_at_price | minus: product.price | money }}</span>
+          {% else %}
+            <span class="product-modern__price--regular">{{ product.price | money }}</span>
+          {% endif %}
+        </div>
+        
+        {% if product.description != blank %}
+          <div class="product-modern__description">
+            {{ product.description }}
+          </div>
+        {% endif %}
+        
+        {% form 'product', product %}
+          {% if product.variants.size > 1 %}
+            <div class="product-modern__variants">
+              {% for option in product.options_with_values %}
+                <div class="product-modern__option">
+                  <label class="product-modern__option-label">{{ option.name }}</label>
+                  <div class="product-modern__option-values">
+                    {% for value in option.values %}
+                      <input type="radio" 
+                             name="options[{{ option.name }}]" 
+                             value="{{ value }}" 
+                             id="option-{{ option.name }}-{{ forloop.index }}"
+                             {% if forloop.first %}checked{% endif %}>
+                      <label for="option-{{ option.name }}-{{ forloop.index }}" 
+                             class="product-modern__option-value">
+                        {{ value }}
+                      </label>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+          <div class="product-modern__quantity">
+            <label for="quantity" class="product-modern__quantity-label">Quantity</label>
+            <div class="product-modern__quantity-selector">
+              <button type="button" class="product-modern__quantity-btn" data-action="decrease">-</button>
+              <input type="number" 
+                     id="quantity" 
+                     name="quantity" 
+                     value="1" 
+                     min="1"
+                     class="product-modern__quantity-input">
+              <button type="button" class="product-modern__quantity-btn" data-action="increase">+</button>
+            </div>
+          </div>
+          
+          <button type="submit" 
+                  name="add"
+                  class="product-modern__add-to-cart button button--primary"
+                  {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}
+              Add to Cart
+            {% else %}
+              Sold Out
+            {% endif %}
+          </button>
+        {% endform %}
+        
+        {% if product.metafields.custom.features %}
+          <div class="product-modern__features">
+            {{ product.metafields.custom.features }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const thumbnails = document.querySelectorAll('.product-modern__thumbnail');
+  const mainImage = document.getElementById('mainProductImage');
+  
+  thumbnails.forEach(thumb => {
+    thumb.addEventListener('click', function() {
+      thumbnails.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      mainImage.src = this.dataset.mediaUrl;
+    });
+  });
+  
+  const decreaseBtn = document.querySelector('[data-action="decrease"]');
+  const increaseBtn = document.querySelector('[data-action="increase"]');
+  const quantityInput = document.querySelector('.product-modern__quantity-input');
+  
+  if (decreaseBtn && increaseBtn && quantityInput) {
+    decreaseBtn.addEventListener('click', () => {
+      const currentValue = parseInt(quantityInput.value);
+      if (currentValue > 1) {
+        quantityInput.value = currentValue - 1;
+      }
+    });
+    
+    increaseBtn.addEventListener('click', () => {
+      const currentValue = parseInt(quantityInput.value);
+      quantityInput.value = currentValue + 1;
+    });
+  }
+})();
+</script>
+
+<style>
+  .product-modern {
+    padding: 4rem 0;
+  }
+  
+  .product-modern__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  
+  @media (max-width: 768px) {
+    .product-modern__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+  
+  .product-modern__gallery {
+    position: sticky;
+    top: 2rem;
+  }
+  
+  .product-modern__main-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #f8f9fa;
+    margin-bottom: 1rem;
+  }
+  
+  .product-modern__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .product-modern__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .product-modern__thumbnail {
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    padding: 0;
+  }
+  
+  .product-modern__thumbnail:hover,
+  .product-modern__thumbnail.active {
+    border-color: #212121;
+  }
+  
+  .product-modern__thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .product-modern__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #212121;
+  }
+  
+  .product-modern__price {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .product-modern__price--regular,
+  .product-modern__price--sale {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212121;
+  }
+  
+  .product-modern__price--compare {
+    font-size: 1.5rem;
+    color: #6c757d;
+    text-decoration: line-through;
+  }
+  
+  .product-modern__badge {
+    background: #ff6b35;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  
+  .product-modern__description {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #495057;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .product-modern__option {
+    margin-bottom: 2rem;
+  }
+  
+  .product-modern__option-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #212121;
+  }
+  
+  .product-modern__option-values {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  
+  .product-modern__option-values input[type="radio"] {
+    display: none;
+  }
+  
+  .product-modern__option-value {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .product-modern__option-values input[type="radio"]:checked + .product-modern__option-value {
+    border-color: #212121;
+    background: #212121;
+    color: white;
+  }
+  
+  .product-modern__option-value:hover {
+    border-color: #212121;
+  }
+  
+  .product-modern__quantity {
+    margin-bottom: 2rem;
+  }
+  
+  .product-modern__quantity-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #212121;
+  }
+  
+  .product-modern__quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: fit-content;
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  
+  .product-modern__quantity-btn {
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    background: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .product-modern__quantity-btn:hover {
+    background: #f8f9fa;
+  }
+  
+  .product-modern__quantity-input {
+    width: 4rem;
+    height: 3rem;
+    border: none;
+    border-left: 2px solid #e9ecef;
+    border-right: 2px solid #e9ecef;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  .product-modern__add-to-cart {
+    width: 100%;
+    padding: 1.25rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  
+  .product-modern__features {
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "tag": "section",
+  "class": "section"
+}
+{% endschema %}

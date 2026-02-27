@@ -1,24 +1,11 @@
 {
-  \"sections\": {
-    \"collection-header\": {
-      \"type\": \"collection-header-modern\"
+  "sections": {
+    "collection_header": {
+      "type": "collection-header-modern"
     },
-    \"product-grid\": {
-      \"type\": \"product-grid-modern\",
-      \"settings\": {
-        \"collection\": \"{{ collection.handle }}\",
-        \"products_to_show\": 12,
-        \"show_view_all\": false,
-        \"full_width\": false
-      }
-    },
-    \"newsletter\": {
-      \"type\": \"newsletter-modern\"
+    "product_grid": {
+      "type": "main-collection-products"
     }
   },
-  \"order\": [
-    \"collection-header\",
-    \"product-grid\",
-    \"newsletter\"
-  ]
+  "order": ["collection_header", "product_grid"]
 }

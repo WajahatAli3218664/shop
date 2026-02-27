@@ -1,0 +1,87 @@
+{% liquid
+  assign collection = collections[section.settings.collection]
+  assign products_limit = section.settings.products_limit | default: 8
+%}
+
+<section class="tentree-products">
+  <div class="tentree-products__header">
+    {% if section.settings.title %}
+      <h2 class="tentree-products__title">{{ section.settings.title }}</h2>
+    {% endif %}
+  </div>
+  
+  {% if collection and collection.products.size > 0 %}
+    <div class="tentree-products__grid">
+      {% for product in collection.products limit: products_limit %}
+        <article class="tentree-product-card">
+          <a href="{{ product.url }}">
+            <div class="tentree-product-card__image-wrapper">
+              {% if product.featured_media %}
+                <img 
+                  src="{{ product.featured_media | image_url: width: 600 }}"
+                  alt="{{ product.featured_media.alt | escape }}"
+                  class="tentree-product-card__image"
+                  loading="lazy"
+                >
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'tentree-product-card__image' }}
+              {% endif %}
+              
+              {% if product.compare_at_price > product.price %}
+                <span class="tentree-product-card__badge">Sale</span>
+              {% endif %}
+            </div>
+            
+            <div class="tentree-product-card__content">
+              <h3 class="tentree-product-card__title">{{ product.title }}</h3>
+              <p class="tentree-product-card__price">{{ product.price | money }}</p>
+              
+              {% if product.variants.size > 1 %}
+                <div class="tentree-product-card__colors">
+                  {% for variant in product.variants limit: 5 %}
+                    {% if variant.option1 contains 'color' or variant.option2 contains 'color' %}
+                      <span class="tentree-product-card__color" style="background-color: {{ variant.option1 | downcase }}"></span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Tentree Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop Our Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products to Show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tentree Products"
+    }
+  ]
+}
+{% endschema %}

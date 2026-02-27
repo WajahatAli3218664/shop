@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "header": {
+      "type": "collection-list-header"
+    },
+    "main": {
+      "type": "main-collection-list-modern"
+    }
+  },
+  "order": ["header", "main"]
+}

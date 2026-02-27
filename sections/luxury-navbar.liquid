@@ -1,0 +1,26 @@
+<nav class="luxury-navbar">
+  <div class="luxury-navbar__inner">
+    <a href="/" class="luxury-navbar__logo">{{ shop.name }}</a>
+    
+    <ul class="luxury-navbar__menu">
+      <li><a href="/collections/all" class="luxury-navbar__link">Shop</a></li>
+      <li><a href="/collections/men" class="luxury-navbar__link">Men</a></li>
+      <li><a href="/collections/women" class="luxury-navbar__link">Women</a></li>
+      <li><a href="/pages/about" class="luxury-navbar__link">About</a></li>
+      <li><a href="/pages/contact" class="luxury-navbar__link">Contact</a></li>
+    </ul>
+    
+    <div class="luxury-navbar__icons">
+      <a href="/search" class="luxury-navbar__link">Search</a>
+      <a href="/account" class="luxury-navbar__link">Account</a>
+      <a href="/cart" class="luxury-navbar__link">Cart</a>
+    </div>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Luxury Navbar",
+  "settings": []
+}
+{% endschema %}

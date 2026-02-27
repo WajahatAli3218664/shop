@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "header": {
+      "type": "search-header"
+    },
+    "results": {
+      "type": "search-results"
+    }
+  },
+  "order": ["header", "results"]
+}
